@@ -1,0 +1,238 @@
+/* =========================================
+   CSS Custom Properties (Variables)
+   ========================================= */
+:root {
+    --primary-color: #fa0505;
+    --button-bg: #7C0303;
+    --bg-dark: #121212;
+    --bg-card: #1e1e1e;
+    --text-light: white;
+    --transition-speed: 0.6s;
+    --border-radius: 1rem;
+    --max-content-width: 43.75rem;
+}
+
+/* =========================================
+   Base / Reset
+   ========================================= */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body, html {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    height: 100%;
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    font-display: swap;
+}
+
+/* =========================================
+   Header & Navigation
+   ========================================= */
+header {
+    text-align: center;
+    padding-top: 0.625rem;
+}
+
+.logo {
+    display: block;
+    margin: 0.625rem auto;
+    width: 4.375rem;
+    height: auto;
+}
+
+.nav-menu {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+    list-style: none; /* removes bullet dots */
+    padding: 0;
+}
+
+.nav-menu a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 1.125rem;
+    transition: color var(--transition-speed);
+}
+
+.nav-menu a:hover,
+.nav-menu a:focus {
+    color: var(--primary-color);
+}
+
+/* =========================================
+   Hero Section
+   ========================================= */
+.hero-image {
+    background-image: linear-gradient(
+        rgba(0, 0, 0, 0.5),
+        rgba(0, 0, 0, 0.5)
+    ),
+    url('images/glenn-carstens-peters-EOQhsfFBhRk-unsplash.jpg');
+    min-height: 30rem;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+/* =========================================
+   Button
+   ========================================= */
+.btn-scale-up {
+    background-color: var(--button-bg);
+    display: inline-block;
+    color: var(--text-light);
+    padding: 1.25rem 2.5rem;
+    font-size: 1.125rem;
+    font-family: "Playfair Display", serif;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    text-decoration: none;
+    animation: perspective-pulse 1.5s ease-in-out infinite;
+    transition: transform var(--transition-speed), background-color var(--transition-speed), color var(--transition-speed);
+}
+
+@keyframes perspective-pulse {
+    0%, 100% { transform: perspective(500px) rotateY(0deg); }
+    50%       { transform: perspective(500px) rotateY(10deg); }
+}
+
+/* =========================================
+   Visually Hidden (Accessibility Utility)
+   ========================================= */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =========================================
+   Typography
+   ========================================= */
+h1 {
+    font-size: 3.125rem;
+    text-align: center;
+    padding: 0;
+    margin: 1.25rem 0;
+    font-weight: 600;
+}
+
+h2 {
+    font-size: 1.875rem;
+    text-align: center;
+    padding: 0.5em;
+}
+
+p {
+    max-width: var(--max-content-width);
+    margin: 0.625rem auto;
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+/* =========================================
+   Benefits Section
+   ========================================= */
+.benefits-section {
+    padding-bottom: 1rem;
+}
+
+.benefits {
+    max-width: var(--max-content-width);
+    margin: 0 auto;
+    text-align: center;
+    padding-bottom: 2.5rem;
+}
+
+.benefits ul,
+.benefit-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.benefits li {
+    background-color: var(--bg-card);
+    margin: 0.625rem 0;
+    padding: 0.9375rem;
+    border-radius: 0.5rem;
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border-top: 1px solid #2a2a2a;
+}
+
+.social-media-logos {
+    display: block;
+    margin: 0.75rem auto 0;
+    width: 12.5rem;
+    height: auto;
+}
+
+/* =========================================
+   Focus Styles (Accessibility)
+   ========================================= */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus {
+    outline: 3px solid #ff9900;
+    outline-offset: 2px;
+}
+
+/* =========================================
+   Responsive Breakpoints
+   ========================================= */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .btn-scale-up   { padding: 1rem 2rem; font-size: 1rem; }
+    .hero-image     { height: 22.5rem; padding: 2.5rem; }
+    .hero-text h2   { font-size: 1.75rem; }
+    .hero-text p    { font-size: 1.125rem; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .btn-scale-up   { padding: 0.8rem 1.5rem; font-size: 0.875rem; }
+    .hero-image     { height: 18.75rem; padding: 1.875rem; }
+    .hero-text h2   { font-size: 1.5rem; }
+    .hero-text p    { font-size: 1rem; }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .nav-menu       { flex-direction: column; gap: 0.625rem; }
+    .btn-scale-up   { padding: 0.5rem 1rem; font-size: 0.75rem; }
+    .hero-image     { height: 15rem; padding: 1.25rem; }
+    .hero-text h2   { font-size: 1.25rem; }
+    .hero-text p    { font-size: 0.875rem; }
+}
